@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cayden Bank - Smart banking with instant ExtraCash advances, budgeting tools, and bank-grade security. Your Money, Your Way." />
+  <meta name="theme-color" content="#004D32" />
+  <meta property="og:title" content="Cayden Bank - Your Money, Your Way" />
+  <meta property="og:description" content="Smart banking with instant ExtraCash advances up to $500, budgeting tools, savings goals, and bank-grade security." />
+  <meta property="og:type" content="website" />
+  <title>Cayden Bank — Your Money, Your Way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #00A86B;
+      --primary-dark: #004D32;
+      --primary-light: #00C97B;
+      --bg: #F5F7F5;
+      --surface: #FFFFFF;
+      --text: #1A2E1A;
+      --text-secondary: #4A6B4A;
+      --text-tertiary: #7A9A7A;
+      --border: #D4E4D4;
+      --accent: #F97316;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ============ NAV ============ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 77, 50, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .nav-brand svg { width: 36px; height: 36px; }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-link {
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-link-ghost {
+      color: rgba(255,255,255,0.8);
+    }
+
+    .nav-link-ghost:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .nav-link-solid {
+      background: var(--primary-light);
+      color: #fff;
+    }
+
+    .nav-link-solid:hover {
+      background: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #00A86B 0%, #004D32 60%, #002A1A 100%);
+      z-index: 0;
+    }
+
+    .hero-blob-1 {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,201,123,0.25) 0%, transparent 70%);
+      top: -200px; right: -100px;
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .hero-blob-2 {
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(249,115,22,0.12) 0%, transparent 70%);
+      bottom: -150px; left: -100px;
+      border-radius: 50%;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 800px;
+      padding: 100px 24px 40px;
+    }
+
+    .logo-wrapper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00C97B, #004D32);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 4px rgba(255,255,255,0.15);
+      margin-bottom: 32px;
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 4px rgba(255,255,255,0.15); }
+      50% { box-shadow: 0 20px 80px rgba(0,168,107,0.4), 0 0 0 6px rgba(255,255,255,0.2); }
+    }
+
+    .logo-wrapper svg { width: 90px; height: 90px; }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span { color: #00C97B; }
+
+    .hero .tagline {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: rgba(255,255,255,0.7);
+      font-weight: 400;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 32px;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: #FFFFFF;
+      color: #004D32;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    .btn svg { width: 24px; height: 24px; }
+
+    .hero-badges {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .badge svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* ============ STATS ============ */
+    .stats {
+      padding: 60px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-item p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ============ FEATURES ============ */
+    .features {
+      padding: 100px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      text-align: center;
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-bottom: 60px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,168,107,0.08);
+      border-color: var(--primary);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ============ APP PREVIEW ============ */
+    .app-preview {
+      padding: 100px 24px;
+      background: linear-gradient(180deg, #F5F7F5 0%, #E8F5E9 50%, #F5F7F5 100%);
+    }
+
+    .preview-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .preview-text h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .preview-text p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .preview-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .preview-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .preview-features li .check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #E8F5E9;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .phone-mockup {
+      background: linear-gradient(135deg, #00A86B, #004D32);
+      border-radius: 40px;
+      padding: 16px;
+      box-shadow: 0 20px 60px rgba(0,77,50,0.3);
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .phone-screen {
+      background: var(--bg);
+      border-radius: 28px;
+      padding: 24px 16px;
+      min-height: 500px;
+    }
+
+    .mock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .mock-greeting { font-size: 0.75rem; color: var(--text-secondary); }
+    .mock-name { font-size: 1.1rem; font-weight: 800; }
+
+    .mock-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .mock-balance-card {
+      background: linear-gradient(135deg, #00A86B, #004D32);
+      border-radius: 20px;
+      padding: 24px 20px;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .mock-bal-label { font-size: 0.7rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; }
+    .mock-bal-amount { font-size: 1.8rem; font-weight: 900; margin-top: 4px; }
+
+    .mock-bal-row {
+      display: flex;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .mock-bal-sub-label { font-size: 0.65rem; opacity: 0.5; }
+    .mock-bal-sub-amount { font-size: 0.85rem; font-weight: 700; }
+
+    .mock-actions {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 16px;
+    }
+
+    .mock-action {
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+
+    .mock-action-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 4px;
+      font-size: 16px;
+    }
+
+    .mock-txn {
+      display: flex;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mock-txn:last-child { border-bottom: none; }
+
+    .mock-txn-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      font-size: 14px;
+    }
+
+    .mock-txn-details { flex: 1; }
+    .mock-txn-desc { font-size: 0.75rem; font-weight: 600; }
+    .mock-txn-date { font-size: 0.65rem; color: var(--text-tertiary); }
+    .mock-txn-amount { font-size: 0.8rem; font-weight: 700; }
+
+    /* ============ SECURITY ============ */
+    .security {
+      padding: 100px 24px;
+      background: var(--surface);
+    }
+
+    .security-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      text-align: left;
+    }
+
+    .sec-item {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .sec-item .sec-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00A86B, #004D32);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+
+    .sec-item h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .sec-item p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ============ CTA ============ */
+    .cta {
+      padding: 100px 24px;
+      text-align: center;
+    }
+
+    .cta-card {
+      max-width: 700px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #00A86B, #004D32);
+      border-radius: 32px;
+      padding: 64px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
+      top: -100px; right: -50px;
+      border-radius: 50%;
+    }
+
+    .cta-card h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .cta-card p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .cta-card .btn-primary {
+      display: inline-flex;
+      position: relative;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-tertiary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a { color: var(--primary); text-decoration: none; }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 768px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+      .preview-grid .phone-mockup {
+        order: -1;
+      }
+      .stats-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-content { padding: 80px 16px 24px; }
+      .features, .security, .cta, .app-preview { padding: 60px 16px; }
+      .cta-card { padding: 40px 24px; }
+      .nav-links .nav-link-ghost { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAV ========== -->
+  <nav class="nav">
+    <a href="#" class="nav-brand">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="48" r="33" fill="#C47A3A"/>
+        <circle cx="50" cy="54" r="17" fill="#D4956A"/><circle cx="50" cy="50" r="12" fill="#DABA8A"/>
+        <circle cx="39" cy="42" r="5.5" fill="#1A0F06"/><circle cx="41" cy="40" r="2" fill="#FFF"/>
+        <circle cx="61" cy="42" r="5.5" fill="#1A0F06"/><circle cx="63" cy="40" r="2" fill="#FFF"/>
+        <ellipse cx="50" cy="53" rx="6.5" ry="4.5" fill="#1A0F06"/>
+      </svg>
+      Cayden Bank
+    </a>
+    <div class="nav-links">
+      <a href="#features" class="nav-link nav-link-ghost">Features</a>
+      <a href="#security" class="nav-link nav-link-ghost">Security</a>
+      <a href="https://cayden-bank-api.onrender.com" class="nav-link nav-link-solid" target="_blank">Open App</a>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+
+    <div class="hero-content">
+      <div class="logo-wrapper">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <ellipse cx="20" cy="48" rx="13" ry="20" fill="#8B4A1F" transform="rotate(-12, 20, 48)"/>
+            <ellipse cx="21" cy="50" rx="9" ry="15" fill="#A65E2A" transform="rotate(-12, 21, 50)"/>
+            <ellipse cx="80" cy="48" rx="13" ry="20" fill="#8B4A1F" transform="rotate(12, 80, 48)"/>
+            <ellipse cx="79" cy="50" rx="9" ry="15" fill="#A65E2A" transform="rotate(12, 79, 50)"/>
+            <circle cx="50" cy="48" r="33" fill="#C47A3A"/>
+            <circle cx="50" cy="14" r="11" fill="#B86D30"/>
+            <circle cx="38" cy="17" r="10" fill="#C47A3A"/>
+            <circle cx="62" cy="17" r="10" fill="#C47A3A"/>
+            <circle cx="44" cy="12" r="8" fill="#D88A45"/>
+            <circle cx="56" cy="12" r="8" fill="#D88A45"/>
+            <circle cx="50" cy="10" r="7" fill="#C47A3A"/>
+            <circle cx="28" cy="24" r="10" fill="#B86D30"/>
+            <circle cx="72" cy="24" r="10" fill="#B86D30"/>
+            <circle cx="34" cy="19" r="8" fill="#C47A3A"/>
+            <circle cx="66" cy="19" r="8" fill="#C47A3A"/>
+            <circle cx="22" cy="36" r="10" fill="#C47A3A"/>
+            <circle cx="78" cy="36" r="10" fill="#C47A3A"/>
+            <circle cx="50" cy="54" r="17" fill="#D4956A"/>
+            <circle cx="50" cy="50" r="12" fill="#DABA8A"/>
+            <circle cx="39" cy="42" r="5.5" fill="#1A0F06"/>
+            <circle cx="41" cy="40" r="2" fill="#FFFFFF"/>
+            <circle cx="61" cy="42" r="5.5" fill="#1A0F06"/>
+            <circle cx="63" cy="40" r="2" fill="#FFFFFF"/>
+            <path d="M32 36 Q36 32 42 34" stroke="#A65E2A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M58 34 Q64 32 68 36" stroke="#A65E2A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="50" cy="53" rx="6.5" ry="4.5" fill="#1A0F06"/>
+            <path d="M50 57.5 Q43 63 38 59" stroke="#6B3A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M50 57.5 Q57 63 62 59" stroke="#6B3A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1>Your Money,<br /><span>Your Way.</span></h1>
+      <p class="tagline">
+        Cayden Bank puts you in control with smart budgeting, instant ExtraCash advances,
+        and bank-grade security &mdash; all in one beautiful app.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="https://cayden-bank-api.onrender.com" class="btn btn-primary" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+          Open Cayden Bank
+        </a>
+        <a href="https://cayden-bank.onrender.com" class="btn btn-secondary" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/>
+          </svg>
+          Mobile Web App
+        </a>
+      </div>
+
+      <div class="hero-badges">
+        <div class="badge">
+          <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+          4.9 Rating
+        </div>
+        <div class="badge">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          100K+ Users
+        </div>
+        <div class="badge">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Bank-Grade Security
+        </div>
+        <div class="badge">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          No Hidden Fees
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <h3>$0</h3>
+        <p>Monthly Fees</p>
+      </div>
+      <div class="stat-item">
+        <h3>$500</h3>
+        <p>Max ExtraCash</p>
+      </div>
+      <div class="stat-item">
+        <h3>0%</h3>
+        <p>Interest on Advances</p>
+      </div>
+      <div class="stat-item">
+        <h3>256-bit</h3>
+        <p>AES Encryption</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES ========== -->
+  <section class="features" id="features">
+    <h2 class="section-title">Everything you need</h2>
+    <p class="section-sub">Smart banking tools that work as hard as you do.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background: #E8F5E9;">&#9889;</div>
+        <h3>ExtraCash Advances</h3>
+        <p>Get up to $500 when you need it most. No interest, no credit checks. AI-powered eligibility that rewards responsible banking.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: #FFF3E0;">&#128176;</div>
+        <h3>Smart Budgeting</h3>
+        <p>Track spending by category, get monthly predictions, and set budgets to stay on top of your finances.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: #E3F2FD;">&#127919;</div>
+        <h3>Savings Goals</h3>
+        <p>Create visual savings goals with auto-funding. Whether it's a vacation or emergency fund, track every dollar toward your target.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: #F3E5F5;">&#129302;</div>
+        <h3>Cayden AI Chat</h3>
+        <p>Your personal financial assistant. Ask about spending, get budgeting tips, or check balances &mdash; all in natural language.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: #FFF8E1;">&#128179;</div>
+        <h3>Bill Pay</h3>
+        <p>Track recurring bills, set auto-pay, and never miss a payment. Get reminders before due dates.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: #E0F2F1;">&#128188;</div>
+        <h3>Side Hustles</h3>
+        <p>Discover curated side hustle opportunities to boost your income. From freelancing to gig work, all in one spot.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== APP PREVIEW ========== -->
+  <section class="app-preview">
+    <div class="preview-inner">
+      <div class="preview-grid">
+        <div class="preview-text">
+          <h2>Banking that feels like the future</h2>
+          <p>
+            Cayden Bank combines a beautiful mobile-first interface with powerful banking features.
+            Manage checking and savings accounts, track transactions in real-time, and get instant ExtraCash
+            advances when you need them.
+          </p>
+          <ul class="preview-features">
+            <li><span class="check">&#10003;</span> Real-time balance updates</li>
+            <li><span class="check">&#10003;</span> One-tap deposits and transfers</li>
+            <li><span class="check">&#10003;</span> Transaction categorization</li>
+            <li><span class="check">&#10003;</span> Instant ExtraCash advances</li>
+            <li><span class="check">&#10003;</span> Spending insights and predictions</li>
+          </ul>
+          <a href="https://cayden-bank-api.onrender.com" class="btn btn-primary" target="_blank" style="background: var(--primary); color: #fff;">
+            Try Cayden Bank Free
+          </a>
+        </div>
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="mock-header">
+              <div>
+                <div class="mock-greeting">Good morning,</div>
+                <div class="mock-name">Cayden</div>
+              </div>
+              <div class="mock-avatar">CL</div>
+            </div>
+            <div class="mock-balance-card">
+              <div class="mock-bal-label">Total Balance</div>
+              <div class="mock-bal-amount">$12,847.53</div>
+              <div class="mock-bal-row">
+                <div>
+                  <div class="mock-bal-sub-label">Checking</div>
+                  <div class="mock-bal-sub-amount">$8,347.53</div>
+                </div>
+                <div>
+                  <div class="mock-bal-sub-label">Savings</div>
+                  <div class="mock-bal-sub-amount">$4,500.00</div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-actions">
+              <div class="mock-action">
+                <div class="mock-action-icon" style="background:#D4EDDA;">&#128181;</div>
+                <span style="color:#00A86B">Deposit</span>
+              </div>
+              <div class="mock-action">
+                <div class="mock-action-icon" style="background:#C8E6C9;">&#128260;</div>
+                <span style="color:#1B5E20">Transfer</span>
+              </div>
+              <div class="mock-action">
+                <div class="mock-action-icon" style="background:#B2DFDB;">&#9889;</div>
+                <span style="color:#007A4D">ExtraCash</span>
+              </div>
+              <div class="mock-action">
+                <div class="mock-action-icon" style="background:#FEF3C7;">&#128179;</div>
+                <span style="color:#F59E0B">Purchase</span>
+              </div>
+            </div>
+            <div style="background:var(--surface);border-radius:16px;padding:12px;border:1px solid var(--border);">
+              <div class="mock-txn">
+                <div class="mock-txn-icon" style="background:#ECFDF5;color:var(--primary);">&#8593;</div>
+                <div class="mock-txn-details">
+                  <div class="mock-txn-desc">Paycheck - Direct Deposit</div>
+                  <div class="mock-txn-date">Today</div>
+                </div>
+                <div class="mock-txn-amount" style="color:var(--primary);">+$3,200.00</div>
+              </div>
+              <div class="mock-txn">
+                <div class="mock-txn-icon" style="background:#FEF2F2;color:#EF4444;">&#8595;</div>
+                <div class="mock-txn-details">
+                  <div class="mock-txn-desc">Whole Foods Market</div>
+                  <div class="mock-txn-date">Yesterday</div>
+                </div>
+                <div class="mock-txn-amount">-$67.42</div>
+              </div>
+              <div class="mock-txn">
+                <div class="mock-txn-icon" style="background:#FEF2F2;color:#EF4444;">&#8595;</div>
+                <div class="mock-txn-details">
+                  <div class="mock-txn-desc">Netflix Subscription</div>
+                  <div class="mock-txn-date">2d ago</div>
+                </div>
+                <div class="mock-txn-amount">-$15.99</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECURITY ========== -->
+  <section class="security" id="security">
+    <div class="security-inner">
+      <h2 class="section-title">Security first. Always.</h2>
+      <p class="section-sub">Your money and data are protected by multiple layers of enterprise-grade security.</p>
+
+      <div class="security-grid">
+        <div class="sec-item">
+          <div class="sec-icon">&#128274;</div>
+          <div>
+            <h4>PIN Code Lock</h4>
+            <p>4-digit PIN locks your app every time you switch away. 3 failed attempts triggers a cooldown.</p>
+          </div>
+        </div>
+        <div class="sec-item">
+          <div class="sec-icon">&#9200;</div>
+          <div>
+            <h4>Auto-Logout</h4>
+            <p>5 minutes of inactivity and you're automatically logged out. Your session is always protected.</p>
+          </div>
+        </div>
+        <div class="sec-item">
+          <div class="sec-icon">&#128272;</div>
+          <div>
+            <h4>AES-256 Encryption</h4>
+            <p>Sensitive data like routing numbers and account details are encrypted at rest with AES-256-GCM.</p>
+          </div>
+        </div>
+        <div class="sec-item">
+          <div class="sec-icon">&#128170;</div>
+          <div>
+            <h4>Strong Passwords</h4>
+            <p>Uppercase, lowercase, numbers, and special characters required. Real-time strength validation.</p>
+          </div>
+        </div>
+        <div class="sec-item">
+          <div class="sec-icon">&#128683;</div>
+          <div>
+            <h4>Account Lockout</h4>
+            <p>5 failed login attempts locks the account for 15 minutes. Brute-force attacks are stopped cold.</p>
+          </div>
+        </div>
+        <div class="sec-item">
+          <div class="sec-icon">&#128203;</div>
+          <div>
+            <h4>Audit Logging</h4>
+            <p>Every login, transfer, advance, and security change is logged with full accountability.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <section class="cta">
+    <div class="cta-card">
+      <h2>Ready to take control?</h2>
+      <p>Join Cayden Bank for smarter, safer banking. No fees, no catches.</p>
+      <a href="https://cayden-bank-api.onrender.com" class="btn btn-primary" target="_blank">
+        Open Cayden Bank &mdash; It's Free
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <p>&copy; 2026 Cayden Bank. All rights reserved. Built with &#10084;&#65039; by the LeShore family.</p>
+    <p style="margin-top: 8px;">
+      <a href="#">Privacy Policy</a> &middot;
+      <a href="#">Terms of Service</a> &middot;
+      <a href="#">Contact Us</a>
+    </p>
+  </footer>
+
+</body>
+</html>
